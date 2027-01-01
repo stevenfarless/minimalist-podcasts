@@ -541,7 +541,7 @@
         if (value.includes("podcastindex") || value.includes("podcast index")) return "Podcast Index";
         if (value.includes("apple") || value === "itunes") return "Apple Podcasts";
         return String(source || "").trim().slice(0, 80);
-      }).filter(Boolean)).slice(0, 10)];
+      }).filter(Boolean))].slice(0, 10);
       return {
         id: stableId,
         appleId,
@@ -1204,7 +1204,7 @@
       for (const show of allResults) {
         // URL parsing already normalizes the hostname. Preserve path and
         // query case because servers may treat those components as case-sensitive.
-        const feedKey = show.feedUrl || "";
+        const feedKey = show.feedUrl ? show.feedUrl.replace(/\/+$/, "") : "";
         const fallbackKey = show.appleId ? "apple:" + show.appleId :
           "show:" + (show.title + "|" + show.artist).toLocaleLowerCase();
         const key = feedKey || fallbackKey;
